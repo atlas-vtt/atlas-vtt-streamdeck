@@ -53,7 +53,7 @@ export abstract class AtlasAction<T extends JsonObject> extends SingletonAction<
     if (action.isKey() || action.isDial()) await action.showAlert();
   }
 
-  protected redraw(): void {
+  redraw(): void {
     for (const action of this.actions) this.draw(action as Action<T>, this.settings(action.id));
   }
 

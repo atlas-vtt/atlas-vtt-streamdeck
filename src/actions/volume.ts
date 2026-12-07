@@ -2,6 +2,7 @@ import { action, type Action, type DialDownEvent, type DialRotateEvent, type Fee
 import type { CommandResult } from '../atlas/connection.ts';
 import { CHANNEL_NAMES, channelOf, EMPTY_CHANNEL, levelOf, migratedSettings, stepOf, type VolumeSettings } from './levels.ts';
 import { formatDb, glyphIcon, imageOf, levelKey, levelShare } from '../render/keys.ts';
+import { t } from '../i18n.ts';
 import { AtlasAction } from './base.ts';
 
 /**
@@ -20,7 +21,7 @@ export class VolumeAction extends AtlasAction<VolumeSettings> {
   protected render(settings: VolumeSettings): string {
     const channel = channelOf(settings);
     const step = stepOf(settings, false);
-    return levelKey({ label: CHANNEL_NAMES[channel], ...levelOf(this.atlas.state, channel), step: step === 0 ? '0 dB' : formatDb(step), empty: EMPTY_CHANNEL[channel], link: this.atlas.link });
+    return levelKey({ label: t(CHANNEL_NAMES[channel]), ...levelOf(this.atlas.state, channel), step: step === 0 ? '0 dB' : formatDb(step), empty: t(EMPTY_CHANNEL[channel]), link: this.atlas.link });
   }
 
   protected press(settings: VolumeSettings): Promise<CommandResult> {
@@ -51,8 +52,8 @@ export class VolumeAction extends AtlasAction<VolumeSettings> {
     const { db, range } = levelOf(this.atlas.state, channel);
     const offline = this.atlas.link !== 'connected';
     const feedback: FeedbackPayload = {
-      title: CHANNEL_NAMES[channel],
-      value: offline ? (this.atlas.link === 'offline' ? 'Offline' : 'Not paired') : db === null ? (EMPTY_CHANNEL[channel] || '–') : formatDb(db),
+      title: t(CHANNEL_NAMES[channel]),
+      value: offline ? (this.atlas.link === 'offline' ? 'Offline' : t('Not paired')) : db === null ? (t(EMPTY_CHANNEL[channel]) || '–') : formatDb(db),
       indicator: { value: db === null || offline ? 0 : Math.round(levelShare(db, range) * 100), opacity: offline ? 0.3 : 1 },
       icon: imageOf(glyphIcon(db !== null && db <= range[0] ? 'volumeMuted' : 'volume')),
     };

@@ -2,27 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Volume</title>
+  <title data-it="Volume">Volume</title>
   <script src="sdpi-components.js"></script>
   <link rel="stylesheet" href="atlas.css">
 </head>
 <body>
-  <sdpi-item label="Channel">
+  <sdpi-item label="Channel" data-it-label="Canale">
     <sdpi-select setting="channel" default="master">
-      <option value="master">Master (this computer)</option>
-      <option value="music">Music (the Sound page's fader, players hear it too)</option>
-      <option value="ambience">Ambience (every layer at once, players hear it too)</option>
+      <option value="master" data-it="Volume generale (questo computer)">Master (this computer)</option>
+      <option value="music" data-it="Musica (cursore nella pagina Suono, udibile anche dai giocatori)">Music (the Sound page's fader, players hear it too)</option>
+      <option value="ambience" data-it="Suoni d’ambiente (tutti i livelli insieme, udibili anche dai giocatori)">Ambience (every layer at once, players hear it too)</option>
     </sdpi-select>
   </sdpi-item>
-  <sdpi-item label="Step">
+  <sdpi-item label="Step" data-it-label="Passo">
     <sdpi-select setting="step" default="2">
-      <option value="1">+1 dB (a dial: 1 dB a notch)</option>
-      <option value="2">+2 dB (a dial: 2 dB a notch)</option>
-      <option value="5">+5 dB (a dial: 5 dB a notch)</option>
-      <option value="-1">−1 dB</option>
-      <option value="-2">−2 dB</option>
-      <option value="-5">−5 dB</option>
-      <option value="0">Back to 0 dB</option>
+      <option value="1" data-it="+1 dB (manopola: 1 dB per scatto)">+1 dB (a dial: 1 dB a notch)</option>
+      <option value="2" data-it="+2 dB (manopola: 2 dB per scatto)">+2 dB (a dial: 2 dB a notch)</option>
+      <option value="5" data-it="+5 dB (manopola: 5 dB per scatto)">+5 dB (a dial: 5 dB a notch)</option>
+      <option value="-1" data-it="−1 dB">−1 dB</option>
+      <option value="-2" data-it="−2 dB">−2 dB</option>
+      <option value="-5" data-it="−5 dB">−5 dB</option>
+      <option value="0" data-it="Torna a 0 dB">Back to 0 dB</option>
     </sdpi-select>
   </sdpi-item>
   <script src="pairing.js"></script>
