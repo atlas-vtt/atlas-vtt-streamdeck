@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts';
 import type { Link, Mood, Roll } from '../atlas/protocol.ts';
 import { GLYPHS, type GlyphName } from './glyphs.ts';
 
@@ -89,7 +90,7 @@ export interface MoodLook {
 /** A mood's key: its crest in its tone, its name below; lit in its tone while it plays. */
 export function moodKey({ mood, active, link }: MoodLook): string {
   if (!mood) {
-    const body = `${floor()}${glyph('music', 48, 26, 48, MUTED)}${label('Choose', 112, MUTED, 18)}${label('a mood', 132, MUTED, 18)}`;
+    const body = `${floor()}${glyph('music', 48, 26, 48, MUTED)}${label(t('Choose'), 112, MUTED, 18)}${label(t('a mood'), 132, MUTED, 18)}`;
     return svg(`${dimmed(body, link !== 'connected')}${linkBadge(link)}`);
   }
   const tone = mood.tone.dark;
@@ -126,7 +127,7 @@ export interface RollLookOptions {
 /** A saved roll's key: the body of its first die in its colour, how many and what else at its corners, its name below. */
 export function rollKey({ roll, chosen, link }: RollLookOptions): string {
   if (!roll) {
-    const body = `${floor()}${glyph('dices', 48, 26, 48, MUTED)}${label(chosen ? 'Not here' : 'Choose', 112, MUTED, 18)}${label(chosen ? 'on this map' : 'a roll', 132, MUTED, 18)}`;
+    const body = `${floor()}${glyph('dices', 48, 26, 48, MUTED)}${label(t(chosen ? 'Not here' : 'Choose'), 112, MUTED, 18)}${label(t(chosen ? 'on this map' : 'a roll'), 132, MUTED, 18)}`;
     return svg(`${dimmed(body, link !== 'connected')}${linkBadge(link)}`);
   }
   const { look } = roll;
@@ -157,7 +158,11 @@ export function controlKey(look: ControlLook): string {
   const glyphY = look.caption ? 18 : 26;
   const top = look.lit ? `${floor(GOLD, 0.92)}` : floor();
   const caption = look.caption ? `<text x="72" y="134" text-anchor="middle" font-family="${FONT}" font-size="15" fill="${look.lit ? FLOOR_BOTTOM : MUTED}">${escapeXml(fit(look.caption, 18))}</text>` : '';
-  const body = `${top}${glyph(look.glyph, 44, glyphY, 56, color)}${label(look.label, look.caption ? 108 : 120, color, 20)}${caption}`;
+  const lines = look.label.length > 17 ? twoLines(look.label) : null;
+  const title = lines
+    ? label(lines[0], look.caption ? 93 : 105, color, 20) + label(lines[1], look.caption ? 111 : 123, color, 20)
+    : label(look.label, look.caption ? 108 : 120, color, 20);
+  const body = `${top}${glyph(look.glyph, 44, glyphY, 56, color)}${title}${caption}`;
   return svg(`${dimmed(body, look.link !== 'connected')}${linkBadge(look.link)}`);
 }
 

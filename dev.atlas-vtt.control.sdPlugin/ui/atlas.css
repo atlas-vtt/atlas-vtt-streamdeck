@@ -12,3 +12,8 @@
 .atlas-pair[hidden] {
   display: none;
 }
+
+.atlas-language {
+  width: 100%;
+  color-scheme: dark;
+}

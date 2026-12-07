@@ -180,6 +180,20 @@ test('pairs, lists moods, lights the key that plays and sends a press', async ()
   await sent((m) => m.event === 'setImage' && m.context === 'key-5' && image(m).includes('Attack'));
   send({ event: 'keyDown', ...dice, payload: { coordinates: { column: 4, row: 0 }, isInMultiAction: false, settings: { rollId: 'attack' }, state: 0 } });
   await until(() => JSON.stringify(commands.at(-1)) === JSON.stringify({ type: 'roll', id: 'attack' }));
+
+  // Switching the inspector language redraws existing keys and keeps the pairing token.
+  const switching = received.length;
+  send({ event: 'sendToPlugin', ...dice, payload: { event: 'language', language: 'it' } });
+  await sent((m) => m.event === 'sendToPropertyInspector' && m.payload?.text === 'Connesso ad Atlas.', switching);
+  await sent((m) => m.event === 'setImage' && m.context === 'key-3' && ['Termina', 'combattimento', 'Round 1'].every((part) => image(m).includes(part)), switching);
+  await sent((m) => m.event === 'setGlobalSettings' && m.payload?.language === 'it', switching);
+  assert.deepEqual(globalSettings, { token: TOKEN, language: 'it' });
+
+  const returning = received.length;
+  send({ event: 'sendToPlugin', ...dice, payload: { event: 'language', language: 'en' } });
+  await sent((m) => m.event === 'setImage' && m.context === 'key-3' && image(m).includes('End combat'), returning);
+  await sent((m) => m.event === 'setGlobalSettings' && m.payload?.language === 'en', returning);
+  assert.deepEqual(globalSettings, { token: TOKEN, language: 'en' });
 });
 
 /** Waits until `ready` holds, for what the plugin sends Atlas rather than the host. */

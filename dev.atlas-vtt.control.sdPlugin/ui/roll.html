@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Roll dice</title>
+  <title data-it="Tira i dadi">Roll dice</title>
   <script src="sdpi-components.js"></script>
   <link rel="stylesheet" href="atlas.css">
 </head>
 <body>
-  <sdpi-item label="Roll">
-    <sdpi-select setting="rollId" datasource="rolls" hot-reload placeholder="Choose a saved roll" loading="Waiting for Atlas…"></sdpi-select>
+  <sdpi-item label="Roll" data-it-label="Tiro">
+    <sdpi-select setting="rollId" datasource="rolls" hot-reload placeholder="Choose a saved roll" data-it-placeholder="Scegli un tiro salvato" loading="Waiting for Atlas…" data-it-loading="In attesa di Atlas…"></sdpi-select>
   </sdpi-item>
   <script src="pairing.js"></script>
 </body>
